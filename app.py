@@ -1,7 +1,7 @@
 import os
 import threading
+import traceback
 from flask import Flask
-from bot import main as bot_main
 
 app = Flask(__name__)
 
@@ -11,7 +11,14 @@ def health():
     return "OK", 200
 
 def run_bot():
-    bot_main()
+    try:
+        print("BOT: starting...", flush=True)
+        from bot import main as bot_main
+        bot_main()
+        print("BOT: finished (unexpected)", flush=True)
+    except Exception as e:
+        print("BOT ERROR:", repr(e), flush=True)
+        traceback.print_exc()
 
 if __name__ == "__main__":
     threading.Thread(target=run_bot, daemon=True).start()
