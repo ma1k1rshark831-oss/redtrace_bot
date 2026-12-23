@@ -1,0 +1,18 @@
+name: Build EXE
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyinstaller pywin32 keyboard
+      - run: pyinstaller --onefile --noconsole --uac-admin osint_training.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osint_training_exe
+          path: dist/osint_training.exe
