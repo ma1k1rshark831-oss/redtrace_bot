@@ -10,9 +10,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pyinstaller pywin32 keyboard
-      - run: pyinstaller --onefile --noconsole --uac-admin osint_training.py
+      - run: pip install pyinstaller pywin32 keyboard pillow
+      - run: pyinstaller --onefile --noconsole --uac-admin --add-data "1.jpg;." --add-data "2.jpg;." --add-data "3.jpg;." --name="OSINT Academy" win_locker.py
       - uses: actions/upload-artifact@v4
         with:
-          name: osint_training_exe
-          path: dist/osint_training.exe
+          name: osint_academy_exe
+          path: dist/OSINT Academy.exe
