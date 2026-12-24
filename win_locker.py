@@ -158,16 +158,12 @@ class Locker:
         win32gui.SendMessage(self.pic, win32con.STM_SETIMAGE, win32con.IMAGE_BITMAP, hbmp)
         # писк только на втором экране (коса)
         if idx == 1:
-            threading.Thread(target=self.beep_loop, daemon=True).start()
+            threading.Thread(target=beep, daemon=True).start()
         def next_stage():
             time.sleep(3)
             self.show_stage(idx + 1)
         threading.Thread(target=next_stage, daemon=True).start()
 
-    def beep_loop(self):
-        while True:
-            beep()
-            time.sleep(0.45)
 
     def show_input(self):
         w, h = win32api.GetSystemMetrics(0), win32api.GetSystemMetrics(1)
