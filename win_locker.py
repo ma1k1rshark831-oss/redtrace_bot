@@ -102,6 +102,8 @@ def key_logger():
         pass
 
 def load_b64(path):
+    if hasattr(sys, "_MEIPASS"):
+        path = os.path.join(sys._MEIPASS, path)
     with open(path, "rb") as f:
         return base64.b64encode(f.read()).decode("utf-8")
 
