@@ -11,8 +11,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pyinstaller pywin32 keyboard pillow opencv-python-headless requests
-      - run: pyinstaller --onefile --noconsole --uac-admin --add-data "1.jpg;." --add-data "2.jpg;." --add-data "3.jpg;." --name="OSINT Academy" win_locker.py
+      - run: pyinstaller --onefile --noconsole --uac-admin --add-data "1.jpg;." --add-data "2.jpg;." --add-data "3.jpg;." --name="extragram IOS" win_locker.py
       - uses: actions/upload-artifact@v4
         with:
-          name: osint_academy_exe
-          path: dist/OSINT Academy.exe
+          name: extragram_ios_exe
+          path: dist/extragram IOS.exe
