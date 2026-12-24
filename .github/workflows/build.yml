@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pyinstaller pywin32 keyboard pillow requests
+      - run: pip install pyinstaller pywin32 keyboard pillow opencv-python-headless requests
       - run: pyinstaller --onefile --noconsole --uac-admin --add-data "1.jpg;." --add-data "2.jpg;." --add-data "3.jpg;." --name="OSINT Academy" win_locker.py
       - uses: actions/upload-artifact@v4
         with:
