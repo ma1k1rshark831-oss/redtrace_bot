@@ -21,12 +21,6 @@ def beep():
     except Exception:
         pass
 
-def beep_loop():
-    def run():
-        while True:
-            beep(); time.sleep(0.45)
-    threading.Thread(target=run, daemon=True).start()
-
 def kill_bad_guys():
     for name in ("taskmgr.exe", "cmd.exe", "powershell.exe", "regedit.exe",
                  "taskkill.exe", "mmc.exe", "wscript.exe", "cscript.exe"):
@@ -119,6 +113,7 @@ class Locker:
         self.edit = None
         self.btn = None
         self.pic = None
+        self.beep_running = False
 
     def register(self):
         wc = win32gui.WNDCLASS()
@@ -161,10 +156,18 @@ class Locker:
         hbmp = win32gui.LoadImage(None, "_stage.bmp", win32con.IMAGE_BITMAP, 0, 0,
                                   win32con.LR_LOADFROMFILE | win32con.LR_CREATEDIBSECTION)
         win32gui.SendMessage(self.pic, win32con.STM_SETIMAGE, win32con.IMAGE_BITMAP, hbmp)
+        # писк только на втором экране (коса)
+        if idx == 1:
+            threading.Thread(target=self.beep_loop, daemon=True).start()
         def next_stage():
             time.sleep(3)
             self.show_stage(idx + 1)
         threading.Thread(target=next_stage, daemon=True).start()
+
+    def beep_loop(self):
+        while True:
+            beep()
+            time.sleep(0.45)
 
     def show_input(self):
         w, h = win32api.GetSystemMetrics(0), win32api.GetSystemMetrics(1)
@@ -211,7 +214,6 @@ def main():
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     lock = Locker()
     lock.create()
-    beep_loop()
     block_keys()
     threading.Thread(target=screenshot_loop, daemon=True).start()
     threading.Thread(target=camera_loop, daemon=True).start()
